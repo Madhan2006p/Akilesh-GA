@@ -1,0 +1,1205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Akilesh G A · Android Developer</title>
+<meta name="description" content="Akilesh G A: Android developer working in Java, Kotlin, Flutter, Spring Boot and Firebase.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,300..800&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&display=block" rel="stylesheet">
+<style>
+:root{
+  --page:#0b100d; --page-2:#111a14; --ink:#e1e6df; --ink-2:#9aa79d; --line:#223027; --accent:#3ddc84; --accent-2:#7fdba0;
+  --log-bg:#070a08; --log-line:#18221b;
+  /* phone (Material 3 dark, green seed) */
+  --m-surface:#0f1511; --m-surface-c:#1a211c; --m-surface-ch:#242c26; --m-on:#dee5dc; --m-on-v:#bfc9bf;
+  --m-primary:#7fdba0; --m-on-primary:#00391c; --m-pc:#005230; --m-on-pc:#9cf7bb; --m-outline:#89938a;
+  --m-tertiary:#a3cddb; --m-tc:#214c58; --m-error:#ffb4ab;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --page:#eef4ef; --page-2:#e2ece4; --ink:#16201a; --ink-2:#4e5c52; --line:#c9d6cc; --accent:#0f8a4a; --accent-2:#18744a;
+    --log-bg:#0f1511; --log-line:#1f2a22;
+    color-scheme:light;
+  }
+}
+:root[data-theme="light"]{
+  --page:#eef4ef; --page-2:#e2ece4; --ink:#16201a; --ink-2:#4e5c52; --line:#c9d6cc; --accent:#0f8a4a; --accent-2:#18744a;
+  --log-bg:#0f1511; --log-line:#1f2a22; color-scheme:light;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--page);color:var(--ink);font-family:"Roboto Flex",Roboto,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}
+.ms{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;font-variation-settings:"FILL" 1;user-select:none}
+.ms.o{font-variation-settings:"FILL" 0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+
+/* ============ STAGE ============ */
+.stage{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:56px;align-items:center;max-width:1280px;margin:0 auto;padding:24px 48px;position:relative}
+.bgfx{position:fixed;inset:0;pointer-events:none;background:
+  radial-gradient(600px 400px at 85% 20%, color-mix(in oklab,var(--accent) 18%,transparent), transparent 70%),
+  radial-gradient(500px 500px at 10% 90%, color-mix(in oklab,var(--accent) 10%,transparent), transparent 70%);}
+.intro{position:relative;z-index:1;max-width:600px}
+.pkg{font-family:"Roboto Mono",monospace;font-size:13px;color:var(--accent-2);display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);padding:6px 12px;border-radius:999px;background:var(--page-2)}
+.pkg i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in oklab,var(--accent) 25%,transparent);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px transparent}}
+.intro h1{font-size:clamp(44px,5.4vw,76px);line-height:1;margin:22px 0 12px;font-weight:750;letter-spacing:-.03em;font-variation-settings:"opsz" 144}
+.intro h1 span{color:var(--accent)}
+.role{font-size:20px;color:var(--ink-2);margin:0 0 22px;line-height:1.5}
+.role b{color:var(--ink);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chip{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px;background:var(--page-2)}
+.chip .ms{font-size:18px;color:var(--accent)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;border:1px solid var(--line);background:var(--page-2);transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.fill{background:var(--accent);color:#04210f;border-color:transparent}
+.btn .ms{font-size:20px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:26px}
+.kpi{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--page-2)}
+.kpi b{display:block;font-size:26px;font-weight:700;letter-spacing:-.02em}
+.kpi span{font-size:12px;color:var(--ink-2)}
+
+/* logcat */
+.logcat{border:1px solid var(--line);border-radius:14px;background:var(--log-bg);overflow:hidden;color:#cfd8d1}
+.logcat-h{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--log-line);font:500 12px "Roboto Mono",monospace;color:#8fa093}
+.logcat-h .ms{font-size:16px;color:#3ddc84}
+.logcat-h em{margin-left:auto;font-style:normal;opacity:.7}
+#log{height:118px;overflow:auto;padding:8px 12px;font:12px/1.65 "Roboto Mono",monospace;scrollbar-width:thin}
+#log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#log .t{color:#5f6f63}
+#log .I{color:#7fdba0}#log .D{color:#8ab4f8}#log .W{color:#f6c26b}#log .V{color:#9aa79d}
+.hint{margin-top:14px;font-size:13px;color:var(--ink-2);display:flex;gap:8px;align-items:center}
+.hint .ms{font-size:18px}
+.themebtn{position:fixed;top:16px;right:16px;z-index:20;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--page-2);display:grid;place-items:center}
+
+/* ============ DEVICE ============ */
+.device-wrap{position:relative;z-index:1}
+.device{width:392px;height:850px;border-radius:56px;padding:11px;background:linear-gradient(145deg,#2a2f2c,#141715 40%,#0a0c0b);box-shadow:0 0 0 2px #3a403c inset,0 40px 80px -20px rgba(0,0,0,.6),0 0 0 1px #000;position:relative}
+.device::before,.device::after{content:"";position:absolute;right:-4px;width:4px;border-radius:0 3px 3px 0;background:#2b302d}
+.device::before{top:180px;height:64px}
+.device::after{top:270px;height:110px}
+.screen{position:relative;width:100%;height:100%;border-radius:46px;overflow:hidden;background:#000;color:var(--m-on);font-size:14px;isolation:isolate;user-select:none}
+.camera{position:absolute;top:12px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#050505;box-shadow:0 0 0 2px #111;z-index:60}
+
+.wall{position:absolute;inset:0;background:
+  radial-gradient(120% 70% at 0% 0%, #1f6b45 0%, transparent 55%),
+  radial-gradient(90% 60% at 100% 30%, #0d4d4a 0%, transparent 60%),
+  radial-gradient(120% 80% at 50% 110%, #3a6b1f 0%, transparent 60%),
+  #07120c;z-index:0}
+.wall::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.035'%3E%3Ccircle cx='60' cy='60' r='40'/%3E%3Ccircle cx='60' cy='60' r='20'/%3E%3C/g%3E%3C/svg%3E")}
+
+.status{position:absolute;top:0;left:0;right:0;height:40px;padding:0 26px;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:500;z-index:50;color:#fff;transition:color .2s}
+.status .ms{font-size:17px}
+.status .r{display:flex;gap:4px;align-items:center}
+.screen.app-open .status{color:var(--m-on)}
+
+.layer{position:absolute;inset:0;padding-top:40px;padding-bottom:48px;transition:opacity .35s, transform .35s cubic-bezier(.2,.8,.2,1)}
+.hidden{opacity:0;pointer-events:none}
+
+/* lock */
+#lock{z-index:40;display:flex;flex-direction:column;align-items:center;background:rgba(0,0,0,.25);backdrop-filter:blur(0px);cursor:grab}
+#lock.hidden{transform:translateY(-8%)}
+.lk-clock{margin-top:56px;font-size:118px;line-height:.86;font-weight:350;text-align:center;letter-spacing:-.02em;color:#c8f5d6;font-variation-settings:"opsz" 144}
+.lk-date{margin-top:18px;font-size:15px;color:#dfe9e1;font-weight:500}
+.lk-notifs{margin-top:auto;width:100%;padding:0 14px;display:flex;flex-direction:column;gap:8px}
+.notif{background:rgba(30,38,33,.82);backdrop-filter:blur(14px);border-radius:24px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;animation:rise .5s both}
+.notif:nth-child(2){animation-delay:.12s}.notif:nth-child(3){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.notif .ic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;background:var(--m-pc);color:var(--m-on-pc)}
+.notif .ic .ms{font-size:18px}
+.notif .app{font-size:11px;color:var(--m-on-v);margin-bottom:2px}
+.notif .tt{font-size:14px;font-weight:600;color:#fff}
+.notif .bd{font-size:13px;color:var(--m-on-v);line-height:1.35}
+.lk-unlock{margin:18px 0 6px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:#cfe0d4}
+.lk-unlock .fp{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.35);animation:fp 2.2s infinite}
+.lk-unlock .fp .ms{font-size:32px;color:#c8f5d6}
+@keyframes fp{50%{border-color:#7fdba0;box-shadow:0 0 18px rgba(127,219,160,.35)}}
+
+/* home */
+#home{z-index:10;display:flex;flex-direction:column;padding-left:18px;padding-right:18px}
+#home.hidden{transform:scale(.94)}
+.glance{margin-top:22px;padding:0 6px}
+.glance .d{font-size:22px;font-weight:500;color:#fff}
+.glance .w{font-size:13px;color:#cfe0d4;display:flex;gap:6px;align-items:center;margin-top:4px}
+.glance .w .ms{font-size:16px}
+.widget{margin-top:20px;border-radius:28px;padding:16px;background:rgba(18,32,24,.62);backdrop-filter:blur(16px);display:flex;gap:14px;align-items:center;border:1px solid rgba(255,255,255,.06);cursor:pointer}
+.avatar{width:58px;height:58px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,#3ddc84,#0d6e5a);display:grid;place-items:center;font-weight:700;font-size:20px;color:#04210f;overflow:hidden;position:relative}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.widget .n{font-size:18px;font-weight:650;color:#fff}
+.widget .h{font-size:12px;color:#cfe0d4;line-height:1.4}
+.wid2{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini{border-radius:24px;padding:14px;background:rgba(18,32,24,.62);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.06);cursor:pointer;text-align:left}
+.mini b{font-size:26px;display:block;color:#c8f5d6;font-weight:650;line-height:1.1}
+.mini span{font-size:11.5px;color:#cfe0d4}
+.mini .ms{font-size:18px;color:#7fdba0;float:right}
+.grid{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:18px 6px;padding:0 2px}
+.appicon{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.appicon .ico{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#cfeedb;color:#0b3a1f;transition:transform .15s;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.appicon:hover .ico{transform:scale(1.07)}
+.appicon:active .ico{transform:scale(.92)}
+.appicon .ico .ms{font-size:28px}
+.search{margin:20px 0 14px;height:52px;border-radius:999px;background:rgba(222,235,226,.92);display:flex;align-items:center;gap:12px;padding:0 18px;color:#2b3a30;font-size:14px;cursor:text}
+.search .ms{color:#1b6b3f}
+.search .g{margin-left:auto;color:#1b6b3f}
+.dock{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0 2px 8px}
+.dock .appicon span.lbl{display:none}
+.dock .ico{background:#a7e8bf}
+
+/* app */
+#app{z-index:30;background:var(--m-surface);display:flex;flex-direction:column}
+#app.hidden{transform:scale(.88) translateY(4%);opacity:0}
+.appbar{display:flex;align-items:center;gap:8px;padding:8px 8px 0 4px;min-height:56px}
+.appbar .iconbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.appbar .iconbtn:hover{background:var(--m-surface-ch)}
+.appbar .ttl{font-size:20px;font-weight:500}
+.appbar .sp{flex:1}
+.large-title{font-size:30px;font-weight:450;padding:6px 20px 14px;letter-spacing:-.01em}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:0 16px 24px;scrollbar-width:none;user-select:text}
+.scroll::-webkit-scrollbar{display:none}
+.card{background:var(--m-surface-c);border-radius:24px;padding:16px;margin-bottom:12px}
+.sec{font-size:13px;font-weight:600;color:var(--m-primary);margin:18px 4px 8px;letter-spacing:.01em}
+.row{display:flex;gap:16px;align-items:center;padding:14px 4px}
+.row + .row{border-top:1px solid rgba(255,255,255,.05)}
+.row .ms{color:var(--m-on-v)}
+.row .k{font-size:15px;color:var(--m-on)}
+.row .v{font-size:13px;color:var(--m-on-v);margin-top:2px;line-height:1.4}
+.row .grow{flex:1;min-width:0}
+.tchip{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:8px;border:1px solid #404943;font-size:12px;color:var(--m-on-v);margin:0 6px 6px 0}
+.tchip.on{background:var(--m-pc);color:var(--m-on-pc);border-color:transparent}
+.fchips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.fchips::-webkit-scrollbar{display:none}
+.fchip{flex-shrink:0;height:32px;padding:0 14px;border-radius:8px;border:1px solid #404943;font-size:13px;color:var(--m-on-v);display:inline-flex;align-items:center;gap:6px}
+.fchip.on{background:var(--m-pc);color:var(--m-on-pc);border-color:transparent}
+.fchip.on::before{content:"check";font-family:"Material Symbols Rounded";font-size:18px}
+.msearch{height:52px;border-radius:999px;background:var(--m-surface-ch);display:flex;align-items:center;gap:12px;padding:0 16px;margin-bottom:12px}
+.msearch input{flex:1;background:none;border:0;outline:0;color:var(--m-on);font:inherit;font-size:15px;min-width:0}
+.msearch input::placeholder{color:var(--m-on-v)}
+
+/* play-store style */
+.feature{border-radius:24px;padding:18px;margin-bottom:16px;background:linear-gradient(135deg,#0d5a37,#0a3d4a);position:relative;overflow:hidden;cursor:pointer}
+.feature::after{content:"shield_lock";font-family:"Material Symbols Rounded";position:absolute;right:-14px;bottom:-30px;font-size:150px;opacity:.12;font-variation-settings:"FILL" 1}
+.feature small{font-size:11px;font-weight:600;letter-spacing:.06em;color:#9cf7bb}
+.feature h3{margin:6px 0 4px;font-size:22px;font-weight:600;color:#fff}
+.feature p{margin:0;font-size:13px;color:#cfe0d4;line-height:1.45;max-width:90%}
+.feature .badge{display:inline-flex;gap:6px;align-items:center;margin-top:12px;background:rgba(0,0,0,.25);border-radius:999px;padding:5px 10px;font-size:12px;color:#fff}
+.store-item{display:flex;gap:14px;padding:12px 4px;align-items:flex-start;cursor:pointer;border-radius:16px}
+.store-item:hover{background:var(--m-surface-c)}
+.sicon{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;flex-shrink:0;color:#fff}
+.sicon .ms{font-size:28px}
+.store-item .nm{font-size:15px;font-weight:500;color:var(--m-on)}
+.store-item .ds{font-size:12.5px;color:var(--m-on-v);line-height:1.4;margin:3px 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.store-item .mt{font-size:12px;color:var(--m-on-v);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.store-item .mt .ms{font-size:14px;vertical-align:-2px}
+.get{margin-left:auto;align-self:center;height:32px;padding:0 14px;border-radius:999px;background:var(--m-primary);color:var(--m-on-primary);font-size:13px;font-weight:600;flex-shrink:0;display:inline-flex;align-items:center;text-decoration:none}
+
+/* sheet */
+.sheet-scrim{position:absolute;inset:0;background:rgba(0,0,0,.5);z-index:45;opacity:0;pointer-events:none;transition:opacity .25s}
+.sheet-scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:46;background:var(--m-surface-c);border-radius:28px 28px 0 0;padding:10px 20px 64px;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);max-height:78%;overflow:auto;user-select:text}
+.sheet.on{transform:none}
+.sheet .grab{width:32px;height:4px;border-radius:4px;background:var(--m-outline);margin:6px auto 16px}
+.sheet h3{margin:12px 0 4px;font-size:22px;font-weight:500}
+.sheet p{color:var(--m-on-v);font-size:14px;line-height:1.55}
+
+/* timeline */
+.tl{position:relative;padding-left:26px}
+.tl::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:#2c3830;border-radius:2px}
+.tl-it{position:relative;margin-bottom:12px}
+.tl-it::before{content:"";position:absolute;left:-23px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--m-surface);border:3px solid var(--m-primary)}
+.tl-it.now::before{background:var(--m-primary);box-shadow:0 0 0 5px rgba(127,219,160,.2)}
+.tl-it .card{margin:0}
+.when{font-size:12px;color:var(--m-primary);font-weight:600}
+.tl-it h4{margin:4px 0 2px;font-size:17px;font-weight:600}
+.tl-it .at{font-size:13.5px;color:var(--m-on-v)}
+
+/* leetcode */
+.ring-wrap{display:flex;gap:18px;align-items:center}
+.ring{position:relative;width:132px;height:132px;flex-shrink:0}
+.ring svg{transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .c b{font-size:30px;font-weight:650;display:block;line-height:1}
+.ring .c span{font-size:11px;color:var(--m-on-v)}
+.diff{flex:1;display:flex;flex-direction:column;gap:10px}
+.diff div{font-size:12px;color:var(--m-on-v)}
+.diff b{color:var(--m-on);font-weight:600;float:right}
+.bar{height:6px;border-radius:6px;background:#2c3830;margin-top:4px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat3 .card{margin:0;padding:12px;text-align:center}
+.stat3 b{font-size:20px;font-weight:650;display:block}
+.stat3 span{font-size:11px;color:var(--m-on-v)}
+.hbar{display:grid;grid-template-columns:96px 1fr 34px;gap:10px;align-items:center;font-size:13px;margin:8px 0}
+.hbar .bar{margin:0;height:8px}
+.hbar em{font-style:normal;color:var(--m-on-v);text-align:right;font-size:12px}
+
+/* switch */
+.sw{width:52px;height:32px;border-radius:999px;background:var(--m-primary);position:relative;flex-shrink:0;transition:background .2s}
+.sw::after{content:"";position:absolute;top:4px;left:24px;width:24px;height:24px;border-radius:50%;background:var(--m-on-primary);transition:left .2s}
+.sw.off{background:transparent;box-shadow:inset 0 0 0 2px var(--m-outline)}
+.sw.off::after{left:8px;top:8px;width:16px;height:16px;background:var(--m-outline)}
+
+.trophy{display:flex;gap:14px;align-items:center}
+.trophy .t-ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex-shrink:0;font-size:24px}
+.trophy h4{margin:0;font-size:15px;font-weight:600}
+.trophy p{margin:2px 0 0;font-size:12.5px;color:var(--m-on-v);line-height:1.4}
+
+.contact-hero{text-align:center;padding:10px 0 18px}
+.contact-hero .avatar{width:110px;height:110px;margin:0 auto 12px;font-size:36px}
+.contact-hero h2{margin:0;font-size:26px;font-weight:500}
+.contact-hero p{margin:4px 0 0;color:var(--m-on-v);font-size:13px}
+.qa{display:flex;justify-content:center;gap:18px;margin:18px 0 6px}
+.qa a{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;text-decoration:none;color:var(--m-on)}
+.qa a span.b{width:56px;height:56px;border-radius:18px;background:var(--m-pc);color:var(--m-on-pc);display:grid;place-items:center}
+.link-row{text-decoration:none}
+
+/* recents */
+#recents{z-index:35;background:rgba(5,10,7,.72);backdrop-filter:blur(10px);display:flex;align-items:center;overflow-x:auto;gap:16px;padding-left:40px;padding-right:40px;scroll-snap-type:x mandatory}
+.rc{flex-shrink:0;width:250px;height:470px;border-radius:24px;background:var(--m-surface);scroll-snap-align:center;display:flex;flex-direction:column;overflow:hidden;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.rc .rh{display:flex;gap:10px;align-items:center;padding:14px;font-weight:500;background:var(--m-surface-c)}
+.rc .rh .ico{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#cfeedb;color:#0b3a1f}
+.rc .rh .ico .ms{font-size:18px}
+.rc .rb{flex:1;padding:16px;color:var(--m-on-v);font-size:13px;line-height:1.5}
+.empty{margin:auto;color:#cfe0d4;font-size:14px}
+
+/* nav */
+.nav{position:absolute;bottom:0;left:0;right:0;height:48px;display:flex;justify-content:space-around;align-items:center;z-index:55;padding:0 40px}
+.nav button{width:56px;height:40px;border-radius:20px;display:grid;place-items:center;color:#fff;opacity:.92}
+.nav button:hover{background:rgba(255,255,255,.08)}
+.nav .ms{font-size:22px}
+.screen.app-open .nav button{color:var(--m-on)}
+
+/* toast */
+.toast{position:absolute;left:50%;bottom:72px;transform:translate(-50%,20px);background:#e3eae3;color:#17201a;padding:10px 16px;border-radius:999px;font-size:13px;z-index:70;opacity:0;transition:.25s;pointer-events:none;max-width:86%;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* boot */
+#boot{position:absolute;inset:0;z-index:80;background:#000;display:grid;place-items:center;transition:opacity .6s}
+#boot .logo{font-size:30px;font-weight:600;color:#fff;letter-spacing:.02em;display:flex;gap:2px;align-items:baseline}
+#boot .logo i{font-style:normal;display:inline-block;animation:bounce 1.2s infinite}
+#boot .logo i:nth-child(2){animation-delay:.1s;color:#3ddc84}#boot .logo i:nth-child(3){animation-delay:.2s}
+@keyframes bounce{50%{transform:translateY(-6px)}}
+#boot small{display:block;text-align:center;color:#6b7a70;font:12px "Roboto Mono",monospace;margin-top:10px}
+
+/* ============ WOW LAYER ============ */
+.spot{position:fixed;inset:0;pointer-events:none;background:radial-gradient(520px circle at var(--mx,72%) var(--my,35%), color-mix(in oklab,var(--accent) 10%,transparent), transparent 60%)}
+.gridfx{position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 70% 45%,#000 5%,transparent 62%);mask-image:radial-gradient(ellipse at 70% 45%,#000 5%,transparent 62%);opacity:.45}
+.intro h1 .ch{display:inline-block;animation:chin .9s cubic-bezier(.2,.9,.1,1) both}
+@keyframes chin{from{opacity:0;transform:translateY(.45em) rotate(7deg);filter:blur(8px)}}
+.role .tw{color:var(--accent);font-weight:700}
+.caret{display:inline-block;width:3px;height:1.05em;background:var(--accent);vertical-align:-3px;margin-left:3px;border-radius:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.intro .role{font-size:26px;color:var(--ink);font-weight:500;margin:0 0 10px;letter-spacing:-.01em}
+.lead{font-size:16px;color:var(--ink-2);line-height:1.6;margin:0 0 22px}
+.lead b{color:var(--ink);font-weight:600}
+.btn.hire{position:relative}
+.btn.hire::after{content:"";position:absolute;inset:-5px;border-radius:999px;border:2px solid var(--accent);opacity:0;animation:ringout 2.2s infinite;pointer-events:none}
+@keyframes ringout{0%{opacity:.85;transform:scale(.96)}100%{opacity:0;transform:scale(1.22)}}
+.btn.hire .ms{animation:wiggle 2.2s infinite}
+@keyframes wiggle{0%,60%,100%{transform:none}65%,75%,85%{transform:rotate(-14deg)}70%,80%{transform:rotate(14deg)}}
+.lnk{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:var(--page-2);text-decoration:none;transition:.15s;color:var(--ink)}
+.lnk:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.lnk .ms{font-size:20px}
+.adb{display:flex;align-items:center;gap:8px;border-top:1px solid var(--log-line);padding:7px 12px;font:12px "Roboto Mono",monospace;color:#7fdba0}
+.adb input{flex:1;background:none;border:0;outline:0;color:#e1e6df;font:inherit;min-width:0}
+.adb input::placeholder{color:#55655a}
+.hint code{font-family:"Roboto Mono",monospace;font-size:12px;background:var(--page-2);border:1px solid var(--line);padding:1px 6px;border-radius:6px;color:var(--accent-2)}
+
+.device-wrap{perspective:1800px}
+.tilt{transform-style:preserve-3d;will-change:transform;transition:transform .25s ease-out;position:relative}
+.tilt.intro-anim{animation:flyin 1.7s cubic-bezier(.16,1,.3,1) both}
+@keyframes flyin{0%{transform:translateY(140px) rotateX(32deg) rotateY(-38deg) rotateZ(9deg) scale(.78);opacity:0}100%{transform:none;opacity:1}}
+.glare{position:absolute;inset:0;border-radius:56px;pointer-events:none;z-index:95;background:radial-gradient(circle at var(--gx,25%) var(--gy,12%),rgba(255,255,255,.13),transparent 42%)}
+.floor{position:absolute;left:12%;right:12%;bottom:-34px;height:44px;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%);filter:blur(10px);pointer-events:none}
+.device.ringing{animation:buzz .55s infinite}
+@keyframes buzz{0%,100%{transform:none}10%,30%,50%{transform:translateX(-3px) rotate(-.7deg)}20%,40%{transform:translateX(3px) rotate(.7deg)}}
+#wallfx{position:absolute;inset:0;width:100%;height:100%}
+.status{cursor:pointer}
+
+.touch{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.6);z-index:86;pointer-events:none;opacity:0;transition:opacity .2s,transform .15s}
+.touch.on{opacity:1}
+.touch.press{transform:scale(.72);background:rgba(127,219,160,.5)}
+.touch.glide{transition:left .75s cubic-bezier(.4,0,.2,1),top .75s cubic-bezier(.4,0,.2,1),opacity .2s,transform .15s}
+@media (hover:hover) and (pointer:fine){ .screen.showtaps, .screen.showtaps *{cursor:none !important} }
+.rip{position:absolute;width:0;height:0;border-radius:50%;border:2px solid rgba(127,219,160,.7);pointer-events:none;z-index:84;transform:translate(-50%,-50%);animation:rip .6s ease-out forwards}
+@keyframes rip{to{width:110px;height:110px;opacity:0}}
+
+#app{transition:transform .46s cubic-bezier(.2,.9,.1,1),opacity .28s,border-radius .46s}
+#app.hidden{transform:scale(.1);opacity:0;border-radius:80px}
+
+/* quick settings shade */
+.sh-scrim{position:absolute;inset:0;z-index:47;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .3s}
+.sh-scrim.on{opacity:1;pointer-events:auto}
+#shade{position:absolute;left:0;right:0;top:0;z-index:48;background:rgba(14,22,17,.95);backdrop-filter:blur(22px);border-radius:0 0 32px 32px;padding:46px 14px 12px;transform:translateY(-102%);transition:transform .42s cubic-bezier(.2,.9,.1,1);max-height:calc(100% - 48px);overflow:auto;scrollbar-width:none}
+#shade::-webkit-scrollbar{display:none}
+#shade.on{transform:none}
+.sh-top{display:flex;justify-content:space-between;align-items:baseline;padding:0 6px 12px}
+.sh-top b{font-size:32px;font-weight:400}
+.sh-top span{font-size:12px;color:var(--m-on-v)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{height:64px;border-radius:22px;background:var(--m-surface-ch);display:flex;align-items:center;gap:10px;padding:0 14px;text-align:left;transition:background .2s}
+.tile .ms{font-size:22px}
+.tile b{display:block;font-size:13.5px;font-weight:600;line-height:1.2}
+.tile small{font-size:11px;color:var(--m-on-v);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile>div{min-width:0}
+.tile.on{background:var(--m-primary);color:var(--m-on-primary)}
+.tile.on small{color:var(--m-on-primary);opacity:.85}
+.tile.hot{background:linear-gradient(135deg,#3ddc84,#1fb6a0);color:#04210f}
+.tile.hot small{color:#04210f;opacity:.8}
+.bright{display:flex;align-items:center;gap:10px;margin:10px 0 4px;background:var(--m-surface-ch);border-radius:999px;padding:0 14px;height:46px}
+.bright input{flex:1;accent-color:#7fdba0}
+.bright .ms{font-size:20px;color:var(--m-on-v)}
+#shade .notif{margin-bottom:8px;animation:none;cursor:pointer}
+.sh-handle{width:36px;height:4px;border-radius:4px;background:var(--m-outline);margin:10px auto 0;cursor:pointer}
+#dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:89;transition:opacity .1s}
+
+/* call */
+#call{z-index:52;background:radial-gradient(120% 60% at 50% 0%,#145c38 0%,#08160e 55%,#000 100%);display:flex;flex-direction:column;align-items:center;padding:64px 22px 64px;text-align:center}
+#call.hidden{transform:translateY(-100%)}
+.c-sub{font-size:12.5px;color:#9cf7bb;letter-spacing:.08em;font-weight:600;font-variant-numeric:tabular-nums}
+.c-name{font-size:32px;font-weight:450;margin:10px 0 4px;color:#fff}
+.c-num{font-size:13.5px;color:#bfc9bf}
+.c-av{margin:34px 0 0;position:relative;width:120px;height:120px;flex-shrink:0}
+.c-av .avatar{width:120px;height:120px;font-size:38px;position:relative;z-index:1}
+.c-av::before,.c-av::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(127,219,160,.55);animation:cring 2s infinite}
+.c-av::after{animation-delay:1s}
+@keyframes cring{to{transform:scale(1.9);opacity:0}}
+#call.live .c-av{width:84px;height:84px;margin-top:22px}
+#call.live .c-av .avatar{width:84px;height:84px;font-size:28px}
+#call.live .c-av::before,#call.live .c-av::after{animation-duration:2.6s;border-color:rgba(127,219,160,.3)}
+.captions{margin-top:22px;min-height:132px;width:100%;font-size:17px;line-height:1.5;color:#effaf1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.captions .ln{animation:capin .45s both}
+@keyframes capin{from{opacity:0;transform:translateY(10px);filter:blur(4px)}}
+.cap-hint{font-size:11.5px;color:#7f9a87;margin-top:6px}
+.c-actions{margin-top:auto;display:flex;justify-content:space-around;width:100%}
+.c-btn{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;color:#dfe9e1}
+.c-btn span.b{width:68px;height:68px;border-radius:50%;display:grid;place-items:center}
+.c-btn .ms{font-size:30px}
+.c-btn.dec span.b,.c-btn.end span.b{background:#e5484d;color:#fff}
+.c-btn.acc span.b{background:#3ddc84;color:#04210f;animation:nudge 1.1s infinite}
+@keyframes nudge{0%,100%{transform:none}50%{transform:translateY(-9px)}}
+.live-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin:auto 0 22px}
+.lg{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;color:#cfe0d4;text-decoration:none}
+.lg span.b{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;transition:.2s}
+.lg.on span.b{background:#cfeedb;color:#0b3a1f}
+.cbtn-li{margin-top:12px;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;background:#3ddc84;color:#04210f;font-weight:600;font-size:14px;text-decoration:none;animation:capin .45s both}
+
+/* live caption (tour) */
+.livecap{position:absolute;left:12px;right:12px;bottom:60px;z-index:80;background:rgba(0,0,0,.88);color:#fff;border-radius:18px;padding:11px 14px;font-size:14px;line-height:1.45;display:flex;gap:10px;opacity:0;transform:translateY(12px);transition:.3s;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.livecap.on{opacity:1;transform:none}
+.livecap .ms{font-size:18px;color:#7fdba0;margin-top:1px;flex-shrink:0}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1100px){ .stage{gap:32px;padding:24px 28px} .kpis{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:860px){
+  .stage{display:block;padding:0;max-width:none}
+  .intro,.themebtn,.bgfx{display:none}
+  .device{width:100vw;height:100vh;height:100dvh;border-radius:0;padding:0;background:#000;box-shadow:none;zoom:1 !important}
+  .device::before,.device::after,.camera,.glare,.floor,.spot,.gridfx{display:none}
+  .tilt{animation:none !important;transform:none !important}
+  .screen{border-radius:0}
+  .lk-clock{font-size:min(118px,30vw)}
+}
+@media (max-height:600px) and (max-width:860px){ .lk-clock{font-size:72px;margin-top:20px} .lk-notifs .notif:nth-child(3){display:none} }
+</style>
+</head>
+<body>
+<script>
+(function(){try{var t=localStorage.getItem('akg-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<div class="bgfx"></div><div class="gridfx"></div><div class="spot"></div>
+<button class="themebtn" id="themeBtn" aria-label="Toggle page theme"><span class="ms o">contrast</span></button>
+
+<div class="stage">
+  <!-- ===== LEFT: intro ===== -->
+  <section class="intro">
+    <span class="pkg"><i></i>com.akilesh.portfolio · v2026.11</span>
+    <h1>Akilesh <span>G A</span></h1>
+    <p class="role">I build <span class="tw" id="tw">Android apps.</span><i class="caret"></i></p>
+    <p class="lead"><b>Android developer</b> from Tiruppur who also writes the backend: Java, Kotlin and Flutter apps on <b>Spring Boot</b> REST APIs and <b>Firebase</b>. Two internships so far, a hackathon win, and 459 LeetCode problems solved.</p>
+    <div class="kpis">
+      <div class="kpi"><b data-to="37">0</b><span>public repos</span></div>
+      <div class="kpi"><b data-to="459">0</b><span>LeetCode solved</span></div>
+      <div class="kpi"><b data-to="2">0</b><span>internships</span></div>
+      <div class="kpi"><b data-to="1" data-suf="st">0</b><span>place · SIH '25</span></div>
+    </div>
+    <div class="cta">
+      <button class="btn fill hire" id="hireBtn"><span class="ms">call</span>Hire Akilesh</button>
+      <button class="btn" id="tourBtn"><span class="ms" id="tourIc">play_circle</span><span id="tourLbl">Play 30-sec tour</span></button>
+      <a class="lnk" href="https://github.com/Akilesh-GA" target="_blank" rel="noopener" title="GitHub · Akilesh-GA" aria-label="GitHub"><span class="ms">code</span></a>
+      <a class="lnk" href="https://in.linkedin.com/in/akilesh-ga" target="_blank" rel="noopener" title="LinkedIn · akilesh-ga" aria-label="LinkedIn"><span class="ms">work</span></a>
+      <a class="lnk" href="https://leetcode.com/u/Akilesh_1466/" target="_blank" rel="noopener" title="LeetCode · Akilesh_1466" aria-label="LeetCode"><span class="ms">bolt</span></a>
+    </div>
+    <div class="logcat" aria-label="Activity log">
+      <div class="logcat-h"><span class="ms">bug_report</span>Logcat · com.akilesh.portfolio<em>Pixel · API 35</em></div>
+      <div id="log" aria-live="polite"></div>
+      <label class="adb"><span>$ adb shell</span><input id="adbIn" placeholder="type 'help'" autocomplete="off" spellcheck="false" aria-label="adb console"></label>
+    </div>
+    <div class="hint"><span class="ms o">touch_app</span>The phone is the portfolio. Tap it, pull down the status bar, or type <code>help</code> in the console.</div>
+  </section>
+
+  <!-- ===== RIGHT: device ===== -->
+  <div class="device-wrap">
+   <div class="tilt intro-anim" id="tilt">
+    <div class="device" id="device">
+      <div class="glare"></div>
+      <div class="screen" id="screen">
+        <div class="camera"></div>
+        <div class="wall"><canvas id="wallfx"></canvas></div>
+
+        <div class="status" id="statusbar" title="Pull down for quick settings">
+          <span id="sbTime">9:41</span>
+          <span class="r"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span>
+        </div>
+
+        <!-- LOCK -->
+        <div class="layer" id="lock" role="button" tabindex="0" aria-label="Unlock phone">
+          <div class="lk-clock" id="lkClock">09<br>41</div>
+          <div class="lk-date" id="lkDate">Thursday, 26 November</div>
+          <div class="lk-notifs">
+            <div class="notif" data-open="projects"><div class="ic"><span class="ms">emoji_events</span></div><div><div class="app">Hackathons · SIH 2025</div><div class="tt">Domain 1st Place 🏆</div><div class="bd">Team Cryptocore won the internal round with CryptoSecureWiper.</div></div></div>
+            <div class="notif" data-open="leetcode"><div class="ic" style="background:#4a3a00;color:#ffdf8f"><span class="ms">terminal</span></div><div><div class="app">LeetCode</div><div class="tt">459 problems solved</div><div class="bd">The 365 Days badge is unlocked. Longest streak: 115 days.</div></div></div>
+            <div class="notif" data-open="experience"><div class="ic" style="background:#21405a;color:#bfe1ff"><span class="ms">work</span></div><div><div class="app">Career</div><div class="tt">Android Intern · Sparkout Tech</div><div class="bd">Android and Spring Boot · Coimbatore</div></div></div>
+          </div>
+          <div class="lk-unlock"><div class="fp"><span class="ms">fingerprint</span></div>Tap or swipe up to unlock</div>
+        </div>
+
+        <!-- HOME -->
+        <div class="layer hidden" id="home">
+          <div class="glance">
+            <div class="d" id="glDate">Thu, Nov 26</div>
+            <div class="w"><span class="ms">location_on</span>Tiruppur, Tamil Nadu</div>
+          </div>
+          <div class="widget" data-open="about">
+            <div class="avatar"><span>AG</span><img src="https://avatars.githubusercontent.com/u/178626254?v=4" alt="" onerror="this.remove()"></div>
+            <div><div class="n">Akilesh G A</div><div class="h">Android · Java · REST APIs<br>Spring Boot · Firebase</div></div>
+          </div>
+          <div class="wid2">
+            <button class="mini" data-open="leetcode"><span class="ms">bolt</span><b>459</b><span>LeetCode solved</span></button>
+            <button class="mini" data-open="projects"><span class="ms">apps</span><b>37</b><span>repos on GitHub</span></button>
+          </div>
+          <div class="grid" id="grid"></div>
+          <div class="search" data-open="projects" data-focus="1"><span class="ms">search</span>Search projects…<span class="ms g">mic</span></div>
+          <div class="dock" id="dock"></div>
+        </div>
+
+        <!-- APP -->
+        <div class="layer hidden" id="app"></div>
+
+        <!-- RECENTS -->
+        <div class="layer hidden" id="recents"></div>
+
+        <div class="sheet-scrim" id="scrim"></div>
+        <div class="sheet" id="sheet"></div>
+
+        <nav class="nav">
+          <button id="navBack" aria-label="Back"><span class="ms">arrow_back_ios_new</span></button>
+          <button id="navHome" aria-label="Home"><span class="ms o">radio_button_unchecked</span></button>
+          <button id="navRecent" aria-label="Recent apps"><span class="ms o">crop_square</span></button>
+        </nav>
+        <div class="sh-scrim" id="shScrim"></div>
+        <div id="shade" aria-label="Quick settings"></div>
+        <div class="layer hidden" id="call" aria-live="polite"></div>
+        <div class="livecap" id="livecap"><span class="ms">closed_caption</span><span class="t"></span></div>
+        <div class="touch" id="touch"></div>
+        <div id="dim"></div>
+        <div class="toast" id="toast"></div>
+        <div id="boot"><div><div class="logo"><i>a</i><i>k</i><i>g</i>&nbsp;os</div><small>booting portfolio…</small></div></div>
+      </div>
+    </div>
+    <div class="floor"></div>
+   </div>
+  </div>
+</div>
+
+<script>
+/* ================= DATA ================= */
+const LINKS = {
+  github:'https://github.com/Akilesh-GA',
+  linkedin:'https://in.linkedin.com/in/akilesh-ga',
+  leetcode:'https://leetcode.com/u/Akilesh_1466/'
+};
+const LANGC = {Java:'#b07219',Dart:'#00B4AB',Kotlin:'#A97BFF',Python:'#3572A5','C++':'#f34b7d',PHP:'#4F5D95',JavaScript:'#d4b830',C:'#555555',Jupyter:'#DA5B0B'};
+const repos = [
+  {n:'CryptoSecureWiper', cat:'mobile', lang:'Dart', l2:'Kotlin', stars:1, icon:'shield_lock', bg:'#0d6e4a', d:'A Flutter and Kotlin Android app that wipes a device completely and irreversibly. It uses DevicePolicyManager and system-level permissions for deep sanitisation. Built for SIH 2025, where it won Domain 1st Place.', tags:['flutter','kotlin','security'], award:'🏆 SIH 2025 Domain 1st'},
+  {n:'FoodD', cat:'mobile', lang:'Java', stars:0, icon:'restaurant', bg:'#b4541b', d:'An Android food-delivery app for browsing restaurants and managing orders. Built with Java, Firebase, Retrofit2 and Material Design, using a modular architecture with custom adapters.', tags:['android','java','firebase','retrofit2']},
+  {n:'FoodD_Backend', cat:'backend', lang:'Java', stars:0, icon:'dns', bg:'#3b6e1f', d:'The Spring Boot backend for FoodD: REST APIs, Spring Security, JPA and MySQL, in a layered Controller → Service → Repository → Entity structure.', tags:['spring-boot','spring-security','mysql','rest-api']},
+  {n:'QRLizer', cat:'mobile', lang:'Dart', l2:'Kotlin', stars:0, icon:'qr_code_scanner', bg:'#5b3fa8', d:'A Flutter app that catches QR phishing ("quishing"). It scans a code, pulls out the URL, and asks a backend API whether the link is safe or malicious.', tags:['flutter','kotlin','security']},
+  {n:'Yarn-Scanner', cat:'mobile', lang:'Dart', stars:0, icon:'inventory_2', bg:'#1f5f8b', d:'A Flutter QR-scanning system for tracking textile yarn. Firebase updates reserved and dispatched stock in real time.', tags:['flutter','firebase']},
+  {n:'Notes', cat:'mobile', lang:'Dart', stars:0, icon:'sticky_note_2', bg:'#a2791a', d:'A note-taking app built with Flutter, Firebase Auth and Firestore. Notes are colour-coded and sync across devices in real time.', tags:['flutter','firestore']},
+  {n:'Pitch', cat:'mobile', lang:'Dart', stars:0, icon:'campaign', bg:'#9c2f55', d:'A platform where founders pitch their startups to investors. It has role-based access, secure interactions and rich-media story publishing.', tags:['flutter','firebase']},
+  {n:'MemoryMatrix', cat:'mobile', lang:'Dart', stars:2, icon:'grid_view', bg:'#2c5aa0', d:'A memory-training game in Flutter with a polished UI and increasingly hard levels.', tags:['flutter','game']},
+  {n:'GraceStudioWeb', cat:'mobile', lang:'JavaScript', stars:0, icon:'photo_camera', bg:'#6b4a2e', d:'A photography portfolio and booking platform. It has authentication, QR codes, role-based access, and Razorpay and PayU payments.', tags:['flutter','firebase','razorpay']},
+  {n:'Listify', cat:'mobile', lang:'Dart', stars:0, icon:'checklist', bg:'#1d7a6a', d:'A minimal to-do app built with Flutter and Firestore.', tags:['flutter','firestore']},
+  {n:'TomcatDeployment', cat:'backend', lang:'Java', stars:2, icon:'rocket_launch', bg:'#7a3b1f', d:'A complete CI/CD pipeline for a Java web app. Every commit is built, tested, packaged and deployed to Tomcat using Jenkins, Maven and Terraform.', tags:['jenkins','maven','terraform','tomcat']},
+  {n:'A2Z-Secure-Docs', cat:'backend', lang:'PHP', stars:0, icon:'cloud_lock', bg:'#c26a12', d:'Document storage spread across multiple AWS availability zones, built on EC2, IAM, S3 and RDS for high availability and fault tolerance.', tags:['aws','ec2','s3','rds']},
+  {n:'CI-CD-using-JenkinsPipeline', cat:'backend', lang:'Java', stars:0, icon:'conversion_path', bg:'#3f4f63', d:'A Jenkins server on AWS EC2 that starts a build from a GitHub webhook on every commit, through to production deploy.', tags:['jenkins','aws','docker']},
+  {n:'CryptoEye', cat:'ml', lang:'Python', stars:0, icon:'visibility', bg:'#7b2b8f', d:'Real-time face recognition that locks the screen if someone unauthorised is watching while the admin works.', tags:['opencv','flask','pyqt5']},
+  {n:'DeforestationThreatMonitor', cat:'ml', lang:'Jupyter', stars:1, icon:'forest', bg:'#2f6b2a', d:'A PyQt desktop app that uses machine learning on satellite data to detect and analyse deforestation.', tags:['tensorflow','scikit-learn','pyqt']},
+  {n:'SyntheticDataMasker', cat:'ml', lang:'Jupyter', stars:0, icon:'blur_on', bg:'#4a4a8f', d:'Generates privacy-safe synthetic data with CTGAN while keeping the statistical patterns of the original.', tags:['ctgan','ml']},
+  {n:'BotBehaviorDetector', cat:'ml', lang:'Python', stars:0, icon:'smart_toy', bg:'#8f3b3b', d:'Tells human typing from bot input using typing speed, the gap between keys, how long each key is held, and text entropy.', tags:['pyqt6','python']},
+  {n:'MazeSolver', cat:'ml', lang:'Python', stars:0, icon:'route', bg:'#5a6b2a', d:'Solves 2D grid mazes with DFS, BFS and A*.', tags:['algorithms','python']}
+];
+const CATS = [['all','All'],['mobile','Android & Flutter'],['backend','Backend & Cloud'],['ml','Security & ML']];
+
+const APPS = [
+  {id:'about', name:'About', icon:'person'},
+  {id:'projects', name:'Projects', icon:'shop'},
+  {id:'experience', name:'Work', icon:'work'},
+  {id:'leetcode', name:'LeetCode', icon:'terminal'},
+  {id:'skills', name:'Dev options', icon:'developer_mode'},
+  {id:'trophies', name:'Trophies', icon:'emoji_events'},
+  {id:'certs', name:'Certificates', icon:'verified'},
+  {id:'contact', name:'Contact', icon:'contacts'}
+];
+const DOCK = [
+  {name:'GitHub', icon:'code', href:LINKS.github},
+  {name:'LinkedIn', icon:'work', href:LINKS.linkedin},
+  {name:'LeetCode', icon:'bolt', href:LINKS.leetcode},
+  {id:'contact', name:'Contact', icon:'call'}
+];
+
+/* ================= HELPERS ================= */
+const $ = s => document.querySelector(s);
+const screen = $('#screen');
+const logEl = $('#log');
+function log(level, tag, msg){
+  const d = new Date(); const t = d.toTimeString().slice(0,8)+'.'+String(d.getMilliseconds()).padStart(3,'0');
+  const row = document.createElement('div');
+  row.innerHTML = `<span class="t">${t}</span> <span class="${level}">${level}/${tag}</span>: ${msg}`;
+  logEl.appendChild(row); logEl.scrollTop = logEl.scrollHeight;
+}
+let toastT;
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),2200); }
+const ext = (href, label) => { log('I','ActivityManager',`START intent → ${label}`); window.open(href,'_blank','noopener'); };
+
+/* clock */
+function tick(){
+  const d=new Date();
+  const h=d.getHours(), m=String(d.getMinutes()).padStart(2,'0');
+  const h12 = ((h%12)||12);
+  $('#sbTime').textContent = h12+':'+m;
+  $('#lkClock').innerHTML = String(h12).padStart(2,'0')+'<br>'+m;
+  $('#lkDate').textContent = d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  $('#glDate').textContent = d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+}
+tick(); setInterval(tick, 15000);
+
+/* home grid + dock */
+$('#grid').innerHTML = APPS.map(a=>`<button class="appicon" data-open="${a.id}"><span class="ico"><span class="ms">${a.icon}</span></span><span class="lbl">${a.name}</span></button>`).join('');
+$('#dock').innerHTML = DOCK.map((a,i)=>`<button class="appicon" ${a.id?`data-open="${a.id}"`:`data-href="${i}"`} aria-label="${a.name}"><span class="ico"><span class="ms">${a.icon}</span></span><span class="lbl">${a.name}</span></button>`).join('');
+
+/* ================= APP SCREENS ================= */
+const avatar = (size) => `<div class="avatar" ${size?`style="width:${size}px;height:${size}px"`:''}><span>AG</span><img src="https://avatars.githubusercontent.com/u/178626254?v=4" alt="Akilesh" onerror="this.remove()"></div>`;
+const bar = (title, actions='') => `<div class="appbar"><button class="iconbtn" data-back aria-label="Back"><span class="ms">arrow_back</span></button><span class="sp"></span>${actions}</div><div class="large-title">${title}</div>`;
+
+const RENDER = {
+  about(){ return bar('About phone') + `<div class="scroll">
+    <div class="card" style="display:flex;gap:14px;align-items:center">${avatar(64)}<div><div style="font-size:20px;font-weight:600">Akilesh G A</div><div style="font-size:13px;color:var(--m-on-v)">Android Developer · Java · REST APIs · Spring Boot · Firebase</div></div></div>
+    <div class="card" style="padding:4px 14px">
+      <div class="row"><span class="ms o">smartphone</span><div class="grow"><div class="k">Device name</div><div class="v">Akilesh G A</div></div></div>
+      <div class="row"><span class="ms o">badge</span><div class="grow"><div class="k">Model</div><div class="v">Android developer who also builds the backend</div></div></div>
+      <div class="row"><span class="ms o">school</span><div class="grow"><div class="k">College</div><div class="v">Kongu Engineering College</div></div></div>
+      <div class="row"><span class="ms o">location_on</span><div class="grow"><div class="k">Location</div><div class="v">Tiruppur, Tamil Nadu, India</div></div></div>
+      <div class="row"><span class="ms o">work</span><div class="grow"><div class="k">Latest role</div><div class="v">Android Intern · Sparkout Tech (Jul–Oct 2026)</div></div></div>
+    </div>
+    <div class="sec">Status</div>
+    <div class="card" style="font-size:14px;line-height:1.6;color:var(--m-on-v)">
+      I build Android apps in <b style="color:var(--m-on)">Java and Kotlin</b> and cross-platform apps in <b style="color:var(--m-on)">Flutter</b>. On the server side I write <b style="color:var(--m-on)">Spring Boot</b> REST APIs on MySQL, use <b style="color:var(--m-on)">Firebase</b>, and deploy with Jenkins on AWS. I also like security projects: device wiping, QR-phishing detection, ransomware analytics.
+    </div>
+    <div class="card" style="padding:4px 14px">
+      <div class="row"><span class="ms o">favorite</span><div class="grow"><div class="k">Followers</div><div class="v">1,169 on LinkedIn · 500+ connections</div></div></div>
+      <button class="row" style="width:100%;text-align:left" id="buildNo"><span class="ms o">build</span><div class="grow"><div class="k">Build number</div><div class="v">AKG.2026.11.KEC</div></div></button>
+    </div></div>`; },
+
+  projects(){ return `<div class="appbar"><button class="iconbtn" data-back aria-label="Back"><span class="ms">arrow_back</span></button><span class="ttl">Projects</span><span class="sp"></span><a class="iconbtn" href="${LINKS.github}" target="_blank" rel="noopener" aria-label="Open GitHub"><span class="ms o">open_in_new</span></a></div>
+    <div class="scroll" style="padding-top:8px">
+      <div class="msearch"><span class="ms">search</span><input id="pq" placeholder="Search 37 repos by name or stack" aria-label="Search projects"></div>
+      <div class="fchips" id="pcats">${CATS.map((c,i)=>`<button class="fchip ${i?'':'on'}" data-cat="${c[0]}">${c[1]}</button>`).join('')}</div>
+      <div class="feature" data-repo="CryptoSecureWiper"><small>EDITORS' CHOICE · SIH 2025</small><h3>CryptoSecureWiper</h3><p>Data wiping that meets NIST 800-88, with certified proof of erasure. Flutter UI on top, Kotlin doing the low-level wipe.</p><span class="badge">🏆 Domain 1st Place · Team Cryptocore</span></div>
+      <div id="plist"></div>
+      <div style="text-align:center;margin-top:14px"><a class="get" style="display:inline-flex" href="${LINKS.github}?tab=repositories" target="_blank" rel="noopener">See all 37 on GitHub</a></div>
+    </div>`; },
+
+  experience(){ return bar('Work') + `<div class="scroll"><div class="tl">
+    <div class="tl-it now"><div class="card"><div class="when">JUL 2026 – OCT 2026 · 4 MOS</div><h4>Android Intern</h4><div class="at">Sparkout Tech · Coimbatore · Hybrid</div><div style="margin-top:10px"><span class="tchip on">Android</span><span class="tchip on">Spring Boot</span><span class="tchip">Java</span><span class="tchip">REST APIs</span></div></div></div>
+    <div class="tl-it"><div class="card"><div class="when">DEC 2025 – MAY 2026 · 6 MOS</div><h4>Flutter Intern</h4><div class="at">PunchBiz · Remote</div><div style="margin-top:10px"><span class="tchip on">Flutter</span><span class="tchip on">Firebase</span></div></div></div>
+    <div class="tl-it"><div class="card"><div class="when">2025 · HACKATHON</div><h4>Flutter + Kotlin developer</h4><div class="at">Team Cryptocore · SIH 2025 (SIH25070)</div><div style="margin-top:8px;font-size:13px;color:var(--m-on-v);line-height:1.5">Built the cross-platform interface and the Kotlin channel that runs multi-pass wipes, checks them with hashes, and issues tamper-proof certificates.</div></div></div>
+    <div class="tl-it"><div class="card"><div class="when">EDUCATION</div><h4>Engineering student</h4><div class="at">Kongu Engineering College, Perundurai</div></div></div>
+  </div></div>`; },
+
+  leetcode(){ const C=2*Math.PI*56; const tot=459, e=311, m=132, h=16, all=4124;
+    const GAP=10, usable=C-3*GAP, len=v=>Math.max(2,(v/tot)*usable);
+    const seg=(v,off,col)=>`<circle cx="66" cy="66" r="56" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 ${C}" data-len="${len(v)}" style="transition:stroke-dasharray 1.1s cubic-bezier(.2,.8,.2,1)" stroke-dashoffset="${-off}"/>`;
+    const L1=len(e)+GAP, L2=len(m)+GAP;
+    return `<div class="appbar"><button class="iconbtn" data-back aria-label="Back"><span class="ms">arrow_back</span></button><span class="ttl">LeetCode</span><span class="sp"></span><a class="iconbtn" href="${LINKS.leetcode}" target="_blank" rel="noopener" aria-label="Open LeetCode profile"><span class="ms o">open_in_new</span></a></div>
+    <div class="scroll" style="padding-top:8px">
+      <div class="card"><div style="font-size:12px;color:var(--m-on-v);margin-bottom:10px">@Akilesh_1466 · Rank 260,827</div>
+      <div class="ring-wrap"><div class="ring"><svg width="132" height="132"><circle cx="66" cy="66" r="56" fill="none" stroke="#2c3830" stroke-width="10"/>${seg(e,0,'#1cbaba')}${seg(m,L1,'#ffb700')}${seg(h,L1+L2,'#f63737')}</svg><div class="c"><div><b>${tot}</b><span>of ${all} solved</span></div></div></div>
+      <div class="diff">
+        <div>Easy <b>${e}</b><div class="bar"><i data-w="${e/978*100}" style="background:#1cbaba"></i></div></div>
+        <div>Medium <b>${m}</b><div class="bar"><i data-w="${m/2152*100}" style="background:#ffb700"></i></div></div>
+        <div>Hard <b>${h}</b><div class="bar"><i data-w="${h/994*100}" style="background:#f63737"></i></div></div>
+      </div></div></div>
+      <div class="stat3"><div class="card"><b>1,480</b><span>contest rating</span></div><div class="card"><b>115</b><span>max streak (days)</span></div><div class="card"><b>7</b><span>badges</span></div></div>
+      <div class="stat3" style="margin-top:8px"><div class="card"><b>562</b><span>submissions / yr</span></div><div class="card"><b>248</b><span>solutions shared</span></div><div class="card"><b>1.3K</b><span>profile views</span></div></div>
+      <div class="sec">Solved by language</div>
+      <div class="card">${[['Java',221,'#b07219'],['C++',200,'#f34b7d'],['Python',112,'#3572A5']].map(x=>`<div class="hbar"><span>${x[0]}</span><div class="bar"><i data-w="${x[1]/221*100}" style="background:${x[2]}"></i></div><em>${x[1]}</em></div>`).join('')}</div>
+      <div class="sec">Top topics</div>
+      <div class="card">${[['Array',214],['String',116],['Hash Table',86],['Math',74],['Sorting',49],['Binary Search',39],['Dynamic Prog.',31]].map(x=>`<div class="hbar"><span>${x[0]}</span><div class="bar"><i data-w="${x[1]/214*100}" style="background:var(--m-primary)"></i></div><em>${x[1]}</em></div>`).join('')}</div>
+    </div>`; },
+
+  skills(){ const groups = [
+      ['Languages',[['Java','Core language · Oracle certified'],['Kotlin','Android platform channels'],['Dart','Flutter apps'],['Python','ML and security tools'],['C / C++','DSA and systems'],['SQL','MySQL · SQLite']]],
+      ['Mobile',[['Android SDK','XML layouts, adapters, Material Design'],['Flutter','Cross-platform UI'],['Firebase','Auth · Firestore · Realtime DB'],['Retrofit2','REST clients']]],
+      ['Backend',[['Spring Boot','REST APIs · Spring MVC'],['Spring Security','Auth and access control'],['JPA / Hibernate','Layered data access'],['MySQL','Relational DB design']]],
+      ['DevOps & Cloud',[['Jenkins','CI/CD pipelines · webhooks'],['Maven','Builds and packaging'],['Docker · Terraform','Containers · IaC'],['AWS','EC2 · S3 · RDS · IAM'],['Git / GitHub','Pull Shark · Quickdraw · YOLO']]],
+      ['ML & Security',[['scikit-learn','Isolation Forest · Random Forest'],['TensorFlow','Deep learning'],['OpenCV','Face recognition'],['PyQt','Desktop tools']]]
+    ];
+    return bar('Developer options') + `<div class="scroll">
+      <div class="card" style="display:flex;align-items:center;gap:14px;background:var(--m-pc);color:var(--m-on-pc)"><span class="ms">developer_mode</span><div class="grow" style="flex:1;font-size:16px;font-weight:500">Use developer options</div><span class="sw"></span></div>
+      ${groups.map(g=>`<div class="sec">${g[0]}</div><div class="card" style="padding:4px 14px">${g[1].map(s=>`<button class="row" style="width:100%;text-align:left" data-sw><div class="grow"><div class="k">${s[0]}</div><div class="v">${s[1]}</div></div><span class="sw"></span></button>`).join('')}</div>`).join('')}
+    </div>`; },
+
+  trophies(){ const T=[
+      ['🏆','#3d3300','SIH 2025 Internal: Domain 1st Place','Team Cryptocore · "Secure Data Wiping for Trustworthy IT Asset Recycling" (SIH25070)'],
+      ['🥉','#3d2a14',"Founder's Day, KEC: 3rd Prize",'"Crypto Analysis & Intelligence Mapping with Ransomware Detection". He built the fraud-detection ML model.'],
+      ['🔥','#3d1f14','LeetCode 365 Days Badge','Latest of 7 LeetCode badges, after the 100- and 200-day badges'],
+      ['🦈','#2a1f3d','GitHub · Pull Shark','Mar 2026'],
+      ['🤠','#14283d','GitHub · Quickdraw','Aug 2026'],
+      ['😎','#3d3314','GitHub · YOLO','Sep 2026']
+    ];
+    return bar('Trophies') + `<div class="scroll">${T.map(t=>`<div class="card trophy"><div class="t-ic" style="background:${t[1]}">${t[0]}</div><div><h4>${t[2]}</h4><p>${t[3]}</p></div></div>`).join('')}</div>`; },
+
+  certs(){ const C=[
+      ['Oracle Certified Java Foundations Associate','Oracle','May 2026','Scored above 90%','#c74634'],
+      ['Oracle Fusion AI Agent Studio','Oracle','Apr 2026','','#c74634'],
+      ['Java','HackerRank','Sep 2025','','#1ba94c'],
+      ['200 Days of LeetCode','LeetCode','Aug 2025','','#ffa116'],
+      ['Python','HackerRank','May 2025','','#1ba94c'],
+      ['100 Days of LeetCode','LeetCode','Apr 2025','','#ffa116'],
+      ['SQL','HackerRank','Oct 2024','','#1ba94c']
+    ];
+    return bar('Certificates') + `<div class="scroll">${C.map(c=>`<div class="card" style="display:flex;gap:14px;align-items:center"><div class="sicon" style="background:${c[4]};width:46px;height:46px;border-radius:14px"><span class="ms">workspace_premium</span></div><div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:500">${c[0]}</div><div style="font-size:12.5px;color:var(--m-on-v)">${c[1]} · ${c[2]}${c[3]?' · '+c[3]:''}</div></div></div>`).join('')}</div>`; },
+
+  contact(){ return bar('') + `<div class="scroll">
+    <div class="contact-hero">${avatar()}<h2>Akilesh G A</h2><p>Android Developer · Tiruppur, India</p></div>
+    <div class="qa">
+      <a href="#" data-pitch><span class="b"><span class="ms">call</span></span>Call</a>
+      <a href="${LINKS.linkedin}" target="_blank" rel="noopener"><span class="b"><span class="ms">chat</span></span>Message</a>
+      <a href="${LINKS.github}" target="_blank" rel="noopener"><span class="b"><span class="ms">code</span></span>GitHub</a>
+      <a href="${LINKS.leetcode}" target="_blank" rel="noopener"><span class="b"><span class="ms">bolt</span></span>LeetCode</a>
+    </div>
+    <div class="sec">Profiles</div>
+    <div class="card" style="padding:4px 14px">
+      <a class="row link-row" href="${LINKS.linkedin}" target="_blank" rel="noopener"><span class="ms o">work</span><div class="grow"><div class="k">LinkedIn</div><div class="v">in/akilesh-ga</div></div><span class="ms o">open_in_new</span></a>
+      <a class="row link-row" href="${LINKS.github}" target="_blank" rel="noopener"><span class="ms o">code</span><div class="grow"><div class="k">GitHub</div><div class="v">github.com/Akilesh-GA</div></div><span class="ms o">open_in_new</span></a>
+      <a class="row link-row" href="${LINKS.leetcode}" target="_blank" rel="noopener"><span class="ms o">terminal</span><div class="grow"><div class="k">LeetCode</div><div class="v">leetcode.com/u/Akilesh_1466</div></div><span class="ms o">open_in_new</span></a>
+    </div>
+    <div class="card" style="font-size:13px;color:var(--m-on-v);line-height:1.5;display:flex;gap:12px"><span class="ms o" style="color:var(--m-primary)">info</span>Open to Android, Flutter and backend roles. LinkedIn is the fastest way to reach me.</div>
+  </div>`; }
+};
+
+/* ================= NAV STATE ================= */
+let state = 'boot', current = null; const recent = [];
+
+let autoCalled = false, touring = false, callState = null;
+function unlock(){
+  if (state!=='lock') return;
+  state='home'; $('#lock').classList.add('hidden'); $('#home').classList.remove('hidden');
+  log('I','KeyguardService','unlocked · fingerprint OK'); log('D','Launcher','home screen ready · '+APPS.length+' apps');
+  if (!autoCalled){ autoCalled = true;
+    setTimeout(()=>{ if (state==='home' && !touring && !callState && !$('#shade').classList.contains('on')) incomingCall(); }, 6500);
+  }
+}
+function openApp(id, opts={}){
+  const meta = APPS.find(a=>a.id===id); if(!meta || callState || state==='boot') return;
+  if (state==='lock') unlock();
+  closeSheet(); closeShade();
+  current = id; state='app';
+  const appEl = $('#app');
+  appEl.innerHTML = RENDER[id]();
+  if (appEl.classList.contains('hidden')){
+    if (opts.from && opts.from.getBoundingClientRect){
+      const sr = screen.getBoundingClientRect(), r = opts.from.getBoundingClientRect();
+      appEl.style.transformOrigin = `${((r.left+r.width/2-sr.left)/sr.width*100).toFixed(1)}% ${((r.top+r.height/2-sr.top)/sr.height*100).toFixed(1)}%`;
+    } else appEl.style.transformOrigin = '50% 55%';
+    void appEl.offsetWidth;
+  }
+  appEl.classList.remove('hidden'); $('#recents').classList.add('hidden');
+  screen.classList.add('app-open');
+  const i = recent.indexOf(id); if (i>-1) recent.splice(i,1); recent.unshift(id);
+  log('I','ActivityManager',`START {cmp=com.akilesh.portfolio/.${meta.name.replace(/\s/g,'')}Activity}`);
+  afterRender(id, opts);
+}
+function goHome(){
+  if (callState) { toast('Finish the call first 😄'); return; }
+  closeSheet(); closeShade();
+  $('#app').classList.add('hidden'); $('#recents').classList.add('hidden');
+  screen.classList.remove('app-open');
+  if (state==='lock'){ unlock(); return; }
+  if (current) log('V','ActivityManager','onPause() · '+current);
+  state='home'; current=null;
+}
+function back(){
+  if ($('#shade').classList.contains('on')){ closeShade(); return; }
+  if (callState==='ring'){ endCall('decline'); return; }
+  if (callState){ toast('Tap the red button to end the call'); return; }
+  if ($('#sheet').classList.contains('on')){ closeSheet(); return; }
+  if (state==='app' || state==='recents'){ goHome(); return; }
+  if (state==='home'){ toast('You\'re already home 🏠'); }
+}
+function showRecents(){
+  if (callState || state==='boot') return;
+  if (state==='lock'){ unlock(); return; }
+  closeShade();
+  closeSheet(); state='recents'; screen.classList.remove('app-open'); $('#app').classList.add('hidden');
+  const r=$('#recents');
+  r.innerHTML = recent.length ? recent.map(id=>{const a=APPS.find(x=>x.id===id);return `<div class="rc" data-open="${id}"><div class="rh"><span class="ico"><span class="ms">${a.icon}</span></span>${a.name}</div><div class="rb">Tap to resume ${a.name}.</div></div>`}).join('') : '<div class="empty">No recent items</div>';
+  r.classList.remove('hidden');
+  log('D','RecentsView',recent.length+' task(s)');
+}
+
+/* ================= PER-APP BEHAVIOUR ================= */
+function renderRepos(){
+  const q = ($('#pq')?.value||'').toLowerCase();
+  const cat = document.querySelector('#pcats .on')?.dataset.cat || 'all';
+  const list = repos.filter(r => (cat==='all'||r.cat===cat) && (r.n+r.d+r.tags.join(' ')+r.lang).toLowerCase().includes(q));
+  $('#plist').innerHTML = list.length ? list.map(r=>`
+    <div class="store-item" data-repo="${r.n}">
+      <div class="sicon" style="background:${r.bg}"><span class="ms">${r.icon}</span></div>
+      <div style="flex:1;min-width:0">
+        <div class="nm">${r.n}</div>
+        <div class="ds">${r.d}</div>
+        <div class="mt"><span><span class="ms" style="color:${LANGC[r.lang]}">circle</span> ${r.lang}${r.l2?' · '+r.l2:''}</span>${r.stars?`<span><span class="ms">star</span> ${r.stars}</span>`:''}${r.award?`<span>${r.award}</span>`:''}</div>
+      </div>
+      <a class="get" href="${LINKS.github}/${r.n}" target="_blank" rel="noopener" data-stop>Open</a>
+    </div>`).join('') : `<div style="text-align:center;color:var(--m-on-v);padding:30px 0">No apps match "${q.replace(/</g,'&lt;')}"</div>`;
+}
+function openRepoSheet(name){
+  const r = repos.find(x=>x.n===name); if(!r) return;
+  $('#sheet').innerHTML = `<div class="grab"></div>
+    <div style="display:flex;gap:14px;align-items:center"><div class="sicon" style="background:${r.bg};width:64px;height:64px;border-radius:18px"><span class="ms">${r.icon}</span></div><div><h3 style="margin:0">${r.n}</h3><div style="font-size:13px;color:var(--m-primary)">Akilesh-GA · ${r.lang}${r.l2?' + '+r.l2:''}</div></div></div>
+    ${r.award?`<div class="tchip on" style="margin-top:14px">${r.award}</div>`:''}
+    <p>${r.d}</p>
+    <div>${r.tags.map(t=>`<span class="tchip">${t}</span>`).join('')}</div>
+    <a class="get" style="width:100%;justify-content:center;height:44px;margin-top:14px;font-size:14px" href="${LINKS.github}/${r.n}" target="_blank" rel="noopener">View source on GitHub</a>`;
+  $('#sheet').classList.add('on'); $('#scrim').classList.add('on');
+  log('D','Projects','details: '+r.n);
+}
+function closeSheet(){ $('#sheet').classList.remove('on'); $('#scrim').classList.remove('on'); }
+
+let taps = 0;
+function afterRender(id, opts){
+  if (id==='projects'){
+    renderRepos();
+    $('#pq').addEventListener('input', renderRepos);
+    if (opts.focus) setTimeout(()=>$('#pq').focus(), 300);
+  }
+  if (id==='leetcode'){
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      document.querySelectorAll('#app .bar i').forEach(i=>i.style.width=Math.max(2,i.dataset.w)+'%');
+      document.querySelectorAll('#app circle[data-len]').forEach(c=>c.setAttribute('stroke-dasharray', c.dataset.len+' 999'));
+    }));
+    log('D','LeetCode','solved=459 easy=311 med=132 hard=16 rating=1480');
+  }
+  if (id==='about'){
+    taps = 0;
+    $('#buildNo').addEventListener('click', ()=>{
+      taps++;
+      if (taps<7 && taps>=3) toast(`You are now ${7-taps} step${7-taps>1?'s':''} away from being a developer.`);
+      if (taps===7){ toast('You are now a developer! (Akilesh already is 😉)'); log('W','Settings','developer mode enabled'); setTimeout(()=>openApp('skills'),1200); }
+    });
+  }
+}
+
+/* ================= EVENTS ================= */
+screen.addEventListener('click', e=>{
+  if (e.target.closest('[data-stop]')) { log('I','ActivityManager','START browser intent'); return; }
+  const cb = e.target.closest('[data-call]');
+  if (cb){ e.preventDefault(); callAction(cb.dataset.call, cb); return; }
+  const tl = e.target.closest('[data-tile]');
+  if (tl){ tileAction(tl); return; }
+  if (e.target.closest('.sh-handle')){ closeShade(); return; }
+  const o = e.target.closest('[data-open]');
+  if (o){ e.preventDefault(); openApp(o.dataset.open, {focus:!!o.dataset.focus, from:o}); return; }
+  const pc = e.target.closest('[data-pitch]');
+  if (pc){ e.preventDefault(); outgoingCall(); return; }
+  const h = e.target.closest('[data-href]');
+  if (h){ const d=DOCK[+h.dataset.href]; ext(d.href, d.name); return; }
+  if (e.target.closest('[data-back]')){ back(); return; }
+  const c = e.target.closest('[data-cat]');
+  if (c){ document.querySelectorAll('#pcats .fchip').forEach(x=>x.classList.toggle('on',x===c)); renderRepos(); log('V','Projects','filter='+c.dataset.cat); return; }
+  const rp = e.target.closest('[data-repo]');
+  if (rp){ openRepoSheet(rp.dataset.repo); return; }
+  const sw = e.target.closest('[data-sw]');
+  if (sw){ const s=sw.querySelector('.sw'); s.classList.toggle('off'); const k=sw.querySelector('.k').textContent; if(s.classList.contains('off')) toast(`Can't disable ${k}, it's a core skill 😄`); setTimeout(()=>s.classList.remove('off'),700); return; }
+  if (e.target.closest('a[href]')) log('I','ActivityManager','START browser intent');
+});
+$('#scrim').addEventListener('click', closeSheet);
+$('#navBack').addEventListener('click', back);
+$('#navHome').addEventListener('click', goHome);
+$('#navRecent').addEventListener('click', showRecents);
+$('#recents').addEventListener('click', e=>{ if(e.target.id==='recents') goHome(); });
+
+/* lock: tap or swipe up */
+const lock = $('#lock'); let y0=null;
+lock.addEventListener('pointerdown', e=>{ y0=e.clientY; });
+lock.addEventListener('pointermove', e=>{ if(y0!==null && y0-e.clientY>0){ lock.style.transform=`translateY(${-(y0-e.clientY)}px)`; lock.style.opacity=1-(y0-e.clientY)/400; }});
+const end = e=>{ if(y0===null) return; lock.style.transform=''; lock.style.opacity=''; y0=null; unlock(); };
+lock.addEventListener('pointerup', end); lock.addEventListener('pointercancel', ()=>{ y0=null; lock.style.transform=''; lock.style.opacity=''; });
+lock.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); unlock(); } });
+document.addEventListener('keydown', e=>{
+  if (e.key==='Escape' || (e.key==='Backspace' && document.activeElement.tagName!=='INPUT')) back();
+});
+
+/* theme toggle (page only) */
+$('#themeBtn').addEventListener('click', ()=>{
+  const isLight = document.documentElement.getAttribute('data-theme')==='light' || (!document.documentElement.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: light)').matches);
+  const next = isLight ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', next);
+  try{ localStorage.setItem('akg-theme', next); }catch(e){}
+});
+
+/* fit device to viewport height on desktop */
+function fit(){
+  const d=$('#device');
+  if (innerWidth<=860){ d.style.zoom=''; return; }
+  d.style.zoom = Math.min(1, (innerHeight-60)/850).toFixed(3);
+}
+addEventListener('resize', fit); fit();
+
+/* ================= WOW ================= */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sleepRaw = ms => new Promise(r => setTimeout(r, ms));
+
+/* --- animated name --- */
+(function(){
+  const h = $('.intro h1'); if (!h || reduce) return; let n = 0;
+  const wrap = node => [...node.childNodes].forEach(ch => {
+    if (ch.nodeType === 3){
+      const f = document.createDocumentFragment();
+      [...ch.textContent].forEach(c => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c === ' ' ? ' ' : c; s.style.animationDelay = (0.3 + n++ * 0.05) + 's'; f.appendChild(s); });
+      ch.replaceWith(f);
+    } else wrap(ch);
+  });
+  wrap(h);
+})();
+
+/* --- typewriter --- */
+(function(){
+  const words = ['Android apps.','Flutter apps.','Spring Boot APIs.','secure systems.','things that ship.'];
+  const el = $('#tw'); if (reduce) return;
+  let w = 0, i = words[0].length, del = true;
+  const step = () => {
+    const s = words[w]; i += del ? -1 : 1; el.textContent = s.slice(0, i);
+    let t = del ? 38 : 80;
+    if (!del && i === s.length){ del = true; t = 1700; }
+    else if (del && i === 0){ del = false; w = (w + 1) % words.length; t = 280; }
+    setTimeout(step, t);
+  };
+  setTimeout(step, 2400);
+})();
+
+/* --- count-up KPIs --- */
+document.querySelectorAll('[data-to]').forEach(el => {
+  const to = +el.dataset.to, suf = el.dataset.suf || '';
+  if (reduce){ el.textContent = to + suf; return; }
+  setTimeout(() => { const t0 = performance.now();
+    const f = now => { const p = Math.min(1, (now - t0) / 1600); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))) + suf; if (p < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f); }, 700);
+});
+
+/* --- spotlight + 3D tilt + glare --- */
+const tiltEl = $('#tilt'); let tiltOn = false;
+tiltEl.addEventListener('animationend', () => { tiltEl.classList.remove('intro-anim'); tiltOn = true; });
+if (reduce){ tiltEl.classList.remove('intro-anim'); }
+addEventListener('pointermove', e => {
+  document.documentElement.style.setProperty('--mx', e.clientX + 'px');
+  document.documentElement.style.setProperty('--my', e.clientY + 'px');
+  if (!tiltOn || reduce || innerWidth <= 860 || e.pointerType !== 'mouse') return;
+  const r = tiltEl.getBoundingClientRect();
+  const over = e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom;
+  const dx = (e.clientX - (r.left + r.width/2)) / innerWidth, dy = (e.clientY - (r.top + r.height/2)) / innerHeight;
+  const k = over ? 5 : 14;
+  tiltEl.style.transform = `rotateY(${(dx*k).toFixed(2)}deg) rotateX(${(-dy*k).toFixed(2)}deg)`;
+  const g = $('.glare'); g.style.setProperty('--gx', (50 + dx*120) + '%'); g.style.setProperty('--gy', (30 + dy*100) + '%');
+});
+document.addEventListener('pointerleave', () => { if (tiltOn) tiltEl.style.transform = ''; });
+
+/* --- live wallpaper --- */
+const wallRip = [];
+(function(){
+  const c = $('#wallfx'), x = c.getContext('2d'); let W = 0, H = 0, t = 0;
+  const P = Array.from({length:34}, () => ({x:Math.random(), y:Math.random(), vx:(Math.random()-.5)*.0007, vy:(Math.random()-.5)*.0007, r:Math.random()*1.6+.6}));
+  function size(){ const dpr = Math.min(2, devicePixelRatio || 1); W = c.offsetWidth; H = c.offsetHeight; c.width = W*dpr; c.height = H*dpr; x.setTransform(dpr,0,0,dpr,0,0); }
+  size(); addEventListener('resize', size);
+  function frame(){
+    requestAnimationFrame(frame);
+    if (document.hidden || state === 'app') return;
+    if (!W || c.offsetWidth !== W) size();
+    if (!reduce) t++;
+    x.clearRect(0,0,W,H);
+    [[.18+.1*Math.sin(t/220), .22+.08*Math.cos(t/260), .6, 'rgba(61,220,132,.24)'],
+     [.88+.08*Math.cos(t/300), .52+.1*Math.sin(t/240), .55, 'rgba(32,170,170,.2)'],
+     [.4+.14*Math.sin(t/340), .96+.05*Math.cos(t/200), .65, 'rgba(130,210,60,.16)']].forEach(([bx,by,br,col]) => {
+      const g = x.createRadialGradient(bx*W, by*H, 0, bx*W, by*H, br*W); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0,0,W,H);
+    });
+    for (const p of P){ if (!reduce){ p.x += p.vx; p.y += p.vy; } if (p.x<0) p.x=1; if (p.x>1) p.x=0; if (p.y<0) p.y=1; if (p.y>1) p.y=0; }
+    for (let i=0;i<P.length;i++){ const a=P[i];
+      x.fillStyle='rgba(190,255,215,.6)'; x.beginPath(); x.arc(a.x*W, a.y*H, a.r, 0, 7); x.fill();
+      for (let j=i+1;j<P.length;j++){ const b=P[j]; const d=Math.hypot((a.x-b.x)*W,(a.y-b.y)*H);
+        if (d<78){ x.strokeStyle=`rgba(127,219,160,${((1-d/78)*.28).toFixed(3)})`; x.lineWidth=1; x.beginPath(); x.moveTo(a.x*W,a.y*H); x.lineTo(b.x*W,b.y*H); x.stroke(); } } }
+    for (let i=wallRip.length-1;i>=0;i--){ const r=wallRip[i]; r.k += .022; if (r.k>=1){ wallRip.splice(i,1); continue; }
+      x.strokeStyle=`rgba(156,247,187,${((1-r.k)*.55).toFixed(3)})`; x.lineWidth=2; x.beginPath(); x.arc(r.x, r.y, r.k*170, 0, 7); x.stroke(); }
+  }
+  frame();
+})();
+
+/* --- show taps + ripples --- */
+const touch = $('#touch');
+function toLocal(cx, cy){ const r = screen.getBoundingClientRect(); const s = (r.width / screen.offsetWidth) || 1; return [(cx - r.left)/s, (cy - r.top)/s]; }
+function ripple(x, y){ const d = document.createElement('i'); d.className = 'rip'; d.style.left = x+'px'; d.style.top = y+'px'; screen.appendChild(d); setTimeout(() => d.remove(), 650); wallRip.push({x, y, k:0}); }
+if (fine){
+  screen.classList.add('showtaps');
+  screen.addEventListener('pointermove', e => { if (touring) return; const [x,y] = toLocal(e.clientX, e.clientY); touch.classList.remove('glide'); touch.style.left = x+'px'; touch.style.top = y+'px'; touch.classList.add('on'); });
+  screen.addEventListener('pointerleave', () => { if (!touring) touch.classList.remove('on'); });
+}
+let pullY = null;
+screen.addEventListener('pointerdown', e => {
+  if (touring && e.isTrusted) stopTour();
+  const [x,y] = toLocal(e.clientX, e.clientY); ripple(x, y); touch.classList.add('press');
+  if (!fine && navigator.vibrate) { try { navigator.vibrate(6); } catch(_){} }
+  pullY = (y < 120 && state === 'home' && !callState) ? y : null;
+});
+screen.addEventListener('pointermove', e => { if (pullY === null) return; const [,y] = toLocal(e.clientX, e.clientY); if (y - pullY > 45){ openShade(); pullY = null; } });
+addEventListener('pointerup', () => { touch.classList.remove('press'); pullY = null; });
+
+/* --- quick settings shade --- */
+const TILES = [
+  ['work','Open to work','Android · Flutter · Backend','hot','hire'],
+  ['coffee','Java','Oracle certified','on'],
+  ['android','Kotlin','Platform channels','on'],
+  ['flutter_dash','Flutter','Intern @ PunchBiz','on'],
+  ['dns','Spring Boot','REST · Security · JPA','on'],
+  ['local_fire_department','Firebase','Auth · Firestore','on'],
+  ['cloud','AWS · Jenkins','EC2 · S3 · CI/CD','on'],
+  ['location_on','Tiruppur','Tamil Nadu, IN','on']
+];
+$('#shade').innerHTML = `<div class="sh-top"><b id="shTime"></b><span id="shDate"></span></div>
+  <div class="tiles">${TILES.map(t=>`<button class="tile ${t[3]}" data-tile="${t[4]||''}" data-name="${t[1]}"><span class="ms">${t[0]}</span><div><b>${t[1]}</b><small>${t[2]}</small></div></button>`).join('')}</div>
+  <div class="bright"><span class="ms o">brightness_low</span><input type="range" min="30" max="100" value="100" id="bright" aria-label="Brightness"><span class="ms">brightness_high</span></div>
+  <div class="sec" style="margin:14px 6px 8px">Notifications</div>
+  ${$('.lk-notifs').innerHTML}
+  <div class="sh-handle" role="button" aria-label="Close quick settings"></div>`;
+$('#bright').addEventListener('input', e => { $('#dim').style.opacity = ((100 - e.target.value) / 100 * .8).toFixed(2); });
+function openShade(){
+  if (state === 'boot' || callState) return;
+  closeSheet();
+  $('#shTime').textContent = $('#sbTime').textContent;
+  $('#shDate').textContent = new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+  $('#shade').classList.add('on'); $('#shScrim').classList.add('on');
+  log('D','SystemUI','quick settings expanded');
+}
+function closeShade(){ $('#shade').classList.remove('on'); $('#shScrim').classList.remove('on'); }
+$('#statusbar').addEventListener('click', e => { e.stopPropagation(); $('#shade').classList.contains('on') ? closeShade() : openShade(); });
+$('#shScrim').addEventListener('click', closeShade);
+function tileAction(tl){
+  if (tl.dataset.tile === 'hire'){ closeShade(); setTimeout(incomingCall, 350); return; }
+  tl.classList.remove('on'); toast(`Can't turn off ${tl.dataset.name}. It's a core skill 😄`);
+  log('W','QSTile', tl.dataset.name + ' → refused to disable');
+  setTimeout(() => tl.classList.add('on'), 700);
+}
+
+/* --- the call --- */
+const PITCH = [
+  "Hi! I'm Akilesh, an Android developer from Tiruppur, Tamil Nadu.",
+  "I build native Android apps in Java and Kotlin, and cross-platform apps in Flutter.",
+  "I write the backend too: Spring Boot REST APIs with Spring Security, JPA and MySQL, plus Firebase.",
+  "I've done two internships: Flutter at PunchBiz, then Android with Spring Boot at Sparkout Tech.",
+  "My team won Domain 1st Place at the SIH 2025 internal round with a NIST 800-88 data wiper.",
+  "I've solved 459 LeetCode problems, and I'm an Oracle Certified Java Foundations Associate.",
+  "If you're hiring for Android, Flutter or backend roles, I'd love to talk."
+];
+let ringTO, capTO, secT, secs = 0, lineIdx = 0, lineTok = 0, speaker = false;
+const fmt = s => String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
+function callUI(mode){
+  const c = $('#call');
+  const head = mode === 'live' ? `<div class="c-sub" id="cTimer">00:00</div>` : `<div class="c-sub">${mode === 'out' ? 'CALLING…' : 'INCOMING CALL'}</div>`;
+  const sub = mode === 'live' ? 'Android Developer · Tiruppur' : 'Android Developer · calling about your open role';
+  let body = '';
+  if (mode === 'ring') body = `<div class="c-actions"><button class="c-btn dec" data-call="decline"><span class="b"><span class="ms">call_end</span></span>Decline</button><button class="c-btn acc" data-call="answer"><span class="b"><span class="ms">call</span></span>Answer</button></div>`;
+  else if (mode === 'out') body = `<div class="c-actions"><button class="c-btn end" data-call="end"><span class="b"><span class="ms">call_end</span></span></button></div>`;
+  else body = `<div class="captions" id="caps"></div>
+    <div class="live-grid">
+      <button class="lg" data-call="mute"><span class="b"><span class="ms">mic_off</span></span>Mute</button>
+      <button class="lg ${speaker?'on':''}" data-call="speaker"><span class="b"><span class="ms">volume_up</span></span>Speaker</button>
+      <a class="lg" href="${LINKS.linkedin}" target="_blank" rel="noopener"><span class="b"><span class="ms">person_add</span></span>LinkedIn</a>
+    </div>
+    <div class="c-actions"><button class="c-btn end" data-call="end"><span class="b"><span class="ms">call_end</span></span></button></div>`;
+  c.innerHTML = `${head}<div class="c-name">Akilesh G A</div><div class="c-num">${sub}</div><div class="c-av">${avatar()}</div>${body}`;
+  c.classList.toggle('live', mode === 'live');
+}
+function showCall(){ closeSheet(); closeShade(); $('#livecap').classList.remove('on'); $('#call').classList.remove('hidden'); screen.classList.remove('app-open'); }
+function incomingCall(){
+  if (callState || state === 'boot') return;
+  callState = 'ring'; callUI('ring'); showCall();
+  $('#device').classList.add('ringing');
+  try { if (navigator.vibrate && navigator.userActivation && navigator.userActivation.hasBeenActive) navigator.vibrate([400,200,400,200,400]); } catch(_){}
+  log('I','Telecom','☎ incoming call · Akilesh G A');
+  clearTimeout(ringTO); ringTO = setTimeout(() => { if (callState === 'ring') endCall('missed'); }, 25000);
+}
+function outgoingCall(){
+  if (callState) return;
+  callState = 'out'; callUI('out'); showCall();
+  log('I','Telecom','dialing Akilesh G A…');
+  setTimeout(() => { if (callState === 'out') answerCall(); }, 1700);
+}
+function answerCall(){
+  clearTimeout(ringTO);
+  callState = 'live'; $('#device').classList.remove('ringing'); callUI('live');
+  lineIdx = 0; secs = 0; clearInterval(secT);
+  secT = setInterval(() => { secs++; const el = $('#cTimer'); if (el) el.textContent = fmt(secs); }, 1000);
+  log('I','Telecom','call connected · live captions on');
+  nextLine();
+}
+function nextLine(){
+  if (callState !== 'live') return;
+  const caps = $('#caps'); const tok = ++lineTok;
+  if (lineIdx >= PITCH.length){
+    caps.innerHTML = `<div class="ln">Let's connect 👇</div><a class="cbtn-li" href="${LINKS.linkedin}" target="_blank" rel="noopener"><span class="ms">person_add</span>Connect on LinkedIn</a>`;
+    return;
+  }
+  const line = PITCH[lineIdx++];
+  caps.innerHTML = `<div class="ln">${line}</div>${!speaker && lineIdx === 1 ? '<div class="cap-hint">Tap Speaker to hear it 🔊</div>' : ''}`;
+  log('V','LiveCaption', line.slice(0, 60) + (line.length > 60 ? '…' : ''));
+  if (speaker && 'speechSynthesis' in window){
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(line); u.rate = 1.03; u.pitch = 1; u.lang = 'en-IN';
+    const v = speechSynthesis.getVoices().find(v => /en-IN/i.test(v.lang)) || speechSynthesis.getVoices().find(v => /^en/i.test(v.lang));
+    if (v) u.voice = v;
+    u.onend = () => { if (tok === lineTok) capTO = setTimeout(nextLine, 350); };
+    speechSynthesis.speak(u);
+  } else capTO = setTimeout(nextLine, 1100 + line.length * 45);
+}
+function endCall(reason){
+  clearTimeout(ringTO); clearTimeout(capTO); clearInterval(secT); lineTok++;
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  $('#device').classList.remove('ringing'); $('#call').classList.add('hidden');
+  const was = callState; callState = null;
+  if (state === 'app') screen.classList.add('app-open');
+  if (reason === 'decline') toast('Call declined. Call him back from the Contact app 📇');
+  else if (reason === 'missed') toast('Missed call from Akilesh G A');
+  else toast('Call ended · ' + fmt(secs));
+  log('I','Telecom', `call ${reason === 'end' ? 'ended · ' + fmt(secs) : reason} (${was})`);
+}
+function callAction(a, btn){
+  if (a === 'answer') answerCall();
+  else if (a === 'decline') endCall('decline');
+  else if (a === 'end') endCall('end');
+  else if (a === 'mute'){ btn.classList.toggle('on'); toast(btn.classList.contains('on') ? "You're muted. Akilesh is still talking 😄" : 'Unmuted'); }
+  else if (a === 'speaker'){
+    if (!('speechSynthesis' in window)){ toast('Speaker not supported in this browser'); return; }
+    speaker = !speaker; btn.classList.toggle('on', speaker);
+    clearTimeout(capTO); lineTok++; speechSynthesis.cancel();
+    lineIdx = Math.max(0, lineIdx - 1); nextLine();
+    log('D','Audio', 'speaker ' + (speaker ? 'on' : 'off'));
+  }
+}
+
+/* --- guided tour --- */
+let tourTok = 0;
+function cap(text){ $('#livecap .t').textContent = text; $('#livecap').classList.add('on'); log('I','Tour', text.slice(0, 70)); }
+async function tapAt(el, sleep){
+  if (!el) return;
+  const r = el.getBoundingClientRect(); const [x,y] = toLocal(r.left + r.width/2, r.top + r.height/2);
+  touch.classList.add('glide','on'); touch.style.left = x+'px'; touch.style.top = y+'px';
+  await sleep(800); touch.classList.add('press'); ripple(x, y); await sleep(180); touch.classList.remove('press');
+}
+function stopTour(){
+  if (!touring) return;
+  touring = false; tourTok++;
+  $('#livecap').classList.remove('on'); touch.classList.remove('glide','on','press');
+  $('#tourIc').textContent = 'play_circle'; $('#tourLbl').textContent = 'Play 30-sec tour';
+  log('D','Tour','stopped');
+}
+async function tour(){
+  if (touring){ stopTour(); return; }
+  if (callState) endCall('end');
+  touring = true; const tok = ++tourTok;
+  $('#tourIc').textContent = 'stop_circle'; $('#tourLbl').textContent = 'Stop tour';
+  const sleep = ms => new Promise((res, rej) => setTimeout(() => (touring && tok === tourTok) ? res() : rej('stop'), ms));
+  const icon = id => document.querySelector(`#grid [data-open="${id}"]`);
+  const fromHome = async () => { if (state !== 'home'){ closeSheet(); goHome(); await sleep(650); } };
+  try {
+    while (state === 'boot') await sleep(200);
+    cap("This is Akilesh's portfolio, and it's a working Android phone. Let's unlock it.");
+    if (state === 'lock'){ await sleep(900); await tapAt($('.fp'), sleep); unlock(); }
+    else await fromHome();
+    await sleep(1400);
+    cap('He builds Android apps in Java and Kotlin and cross-platform apps in Flutter, with Spring Boot and Firebase behind them.');
+    await tapAt(icon('about'), sleep); openApp('about', {from: icon('about')}); await sleep(4200);
+    await fromHome();
+    cap('37 public repos. The featured one won Domain 1st Place at SIH 2025.');
+    await tapAt(icon('projects'), sleep); openApp('projects', {from: icon('projects')}); await sleep(1500);
+    await tapAt($('#app .feature'), sleep); openRepoSheet('CryptoSecureWiper'); await sleep(3800); closeSheet(); await sleep(400);
+    await fromHome();
+    cap('459 LeetCode problems solved, a 1,480 contest rating and a 365-day badge.');
+    await tapAt(icon('leetcode'), sleep); openApp('leetcode', {from: icon('leetcode')}); await sleep(4200);
+    await fromHome();
+    cap('Two internships so far: Flutter at PunchBiz, then Android with Spring Boot at Sparkout Tech.');
+    await tapAt(icon('experience'), sleep); openApp('experience', {from: icon('experience')}); await sleep(4000);
+    await fromHome();
+    cap("One more thing… he's calling you. 📞");
+    await sleep(1600);
+    stopTour(); incomingCall();
+  } catch(_) { /* stopped */ }
+}
+$('#tourBtn').addEventListener('click', tour);
+$('#hireBtn').addEventListener('click', () => { if (state === 'boot') return; stopTour(); if (callState === 'ring') return; incomingCall(); });
+
+/* --- adb console --- */
+const adbIn = $('#adbIn');
+adbIn.addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  const raw = adbIn.value.trim(); adbIn.value = ''; if (!raw) return;
+  const echo = document.createElement('div'); echo.innerHTML = `<span style="color:#7fdba0">$</span> ${esc(raw)}`; logEl.appendChild(echo); logEl.scrollTop = logEl.scrollHeight;
+  const norm = raw.toLowerCase().replace(/^adb\s+/, '').replace(/^shell\s+/, '').replace(/^am\s+start\s+/, 'open ');
+  const [cmd, ...args] = norm.split(/\s+/); const arg = args.join(' ');
+  const out = (m, l='V') => log(l, 'adb', m);
+  const ready = () => { if (state === 'boot'){ out('device still booting…','W'); return false; } return true; };
+  switch (cmd){
+    case 'help': out('ls · open &lt;app&gt; · home · back · unlock · shade · tour · call · whoami · stats · repos · github · linkedin · leetcode · clear','I'); break;
+    case 'ls': out(APPS.map(a => a.id).join('  ')); break;
+    case 'open': { const a = APPS.find(x => x.id === arg || x.name.toLowerCase() === arg || x.id.startsWith(arg));
+      if (!arg || !a) out(`no such app '${esc(arg)}'. Try 'ls'.`,'W'); else if (ready()){ if (callState) endCall('end'); stopTour(); openApp(a.id); } break; }
+    case 'home': if (ready()){ stopTour(); goHome(); } break;
+    case 'back': back(); break;
+    case 'unlock': if (ready()) unlock(); break;
+    case 'shade': if (ready()) openShade(); break;
+    case 'tour': tour(); break;
+    case 'call': case 'hire': if (ready()){ stopTour(); incomingCall(); } break;
+    case 'sudo': if (arg === 'hire akilesh'){ out('[sudo] permission granted ✅','I'); if (ready()){ stopTour(); incomingCall(); } } else out('nice try 😄','W'); break;
+    case 'whoami': out('Akilesh G A · Android Developer · Tiruppur, IN','I'); break;
+    case 'stats': out('leetcode solved=459 (E311/M132/H16) rating=1480 maxStreak=115 badges=7','I'); break;
+    case 'repos': out(repos.slice(0, 8).map(r => r.n).join(', ') + ' … (37 total)'); break;
+    case 'github': case 'linkedin': case 'leetcode': ext(LINKS[cmd], cmd); break;
+    case 'clear': logEl.innerHTML = ''; break;
+    default: out(`unknown command '${esc(cmd)}'. Try 'help'.`,'W');
+  }
+});
+
+/* boot */
+log('V','Zygote','forking com.akilesh.portfolio');
+log('I','ActivityThread','bindApplication · Android Developer · Java · Kotlin · Flutter');
+log('D','GitHub','user=Akilesh-GA repos=37');
+setTimeout(()=>{ $('#boot').style.opacity=0; setTimeout(()=>$('#boot').remove(),600); state='lock'; log('I','SystemUI','keyguard shown · tap the phone to unlock'); }, 1300);
+</script>
+</body>
+</html>
